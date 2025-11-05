@@ -1,0 +1,4 @@
+en:
+  app: { name: "SignPage", nav: { posts: "Posts" } }
+  posts:
+    index: { title: "Posts", new: "New post" }

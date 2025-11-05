@@ -1,0 +1,27 @@
+!!!
+%html{ lang: I18n.locale }
+  %head
+    %meta{ charset: "utf-8" }
+    %meta{ name: "viewport", content: "width=device-width, initial-scale=1" }
+    %title= t("app.name")
+    = csrf_meta_tags
+    = csp_meta_tag
+    = stylesheet_link_tag "application", "data-turbo-track": "reload"
+    = javascript_importmap_tags
+  %body
+    %nav.navbar.navbar-expand-lg.navbar-dark.bg-dark.mb-4
+      .container
+        %a.navbar-brand{ href: root_path }= t("app.name")
+        %button.navbar-toggler{ "data-bs-toggle" => "collapse", "data-bs-target" => "#nav" }
+          %span.navbar-toggler-icon
+        #nav.collapse.navbar-collapse
+          %ul.navbar-nav.me-auto
+            %li.nav-item
+              %a.nav-link{ href: posts_path }= t("app.nav.posts")
+          %ul.navbar-nav.ms-auto
+            %li.nav-item
+              %a.nav-link{ href: url_for(locale: :es) } ES
+            %li.nav-item
+              %a.nav-link{ href: url_for(locale: :en) } EN
+    .container
+      = yield

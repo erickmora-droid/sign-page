@@ -1,0 +1,19 @@
+{
+  "name": "app",
+  "private": "true",
+  "browserslist": [
+    "defaults"
+  ],
+  "scripts": {
+    "build:css": "sass --quiet-deps ./app/assets/stylesheets/application.bootstrap.scss:./app/assets/builds/application.css --no-source-map --load-path=node_modules",
+    "watch:css": "sass --quiet-deps --watch ./app/assets/stylesheets/application.bootstrap.scss:./app/assets/builds/application.css --no-source-map --load-path=node_modules"
+  },
+  "devDependencies": {
+    "sass": "^1.93.3"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3"
+  }
+}
+
+
