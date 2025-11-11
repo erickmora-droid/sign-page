@@ -1,0 +1,48 @@
+%nav.navbar.navbar-expand-lg.navbar-glass
+  .container-fluid
+    = link_to root_path, class: "navbar-brand d-flex align-items-center gap-2" do
+      = image_tag "sign_white.png", alt: t("app.name"), class: "navbar-logo"
+    %button.navbar-toggler{ "data-bs-toggle" => "collapse", "data-bs-target" => "#nav" }
+      %span.navbar-toggler-icon
+    #nav.collapse.navbar-collapse
+      %ul.navbar-nav{ class: "mx-auto gap-4 fw-semibold" }
+        %li.nav-item
+          = link_to t("nav.about"), about_path, class: "nav-link #{'active' if current_page?(about_path)}"
+        %li.nav-item
+          = link_to t("nav.benefits"), benefits_path, class: "nav-link #{'active' if current_page?(benefits_path)}"
+
+        %li.nav-item
+          = link_to t("nav.getstarted"), getstarted_path, class: "nav-link #{'active' if current_page?(getstarted_path)}"
+
+        %li.nav-item
+          = link_to t("nav.advantages"), advantages_path, class: "nav-link #{'active' if current_page?(advantages_path)}"
+
+        %li.nav-item
+          = link_to t("nav.objectives"), objectives_path, class: "nav-link #{'active' if current_page?(objectives_path)}"
+
+        %li.nav-item
+          = link_to t("nav.authorizedentities"), authorizedentities_path, class: "nav-link #{'active' if current_page?(authorizedentities_path)}"
+        %li.nav-item
+          = link_to t("nav.contactus"), contactus_path, class: "nav-link #{'active' if current_page?(contactus_path)}"
+      /%ul.navbar-nav{ class: "ms-auto"}
+      /  %li.nav-item
+      /    = link_to "ES", url_for(locale: :es), class: "nav-link #{'active' if I18n.locale == :es}"
+      /  %li.nav-item
+      /    = link_to "EN", url_for(locale: :en), class: "nav-link #{'active' if I18n.locale == :en}"
+      %li.nav-item.dropdown.ms-2
+        %a#langDropdown.nav-link.dropdown-toggle.d-flex.align-items-center.gap-2{ 
+          href: "#", role: "button",
+          "data-bs-toggle" => "dropdown", "aria-expanded" => "false"
+        }
+          = image_tag "flags/#{I18n.locale}.png", alt: I18n.locale.upcase, class: "lang-flag"
+          %span.fw-semibold.nav-w= I18n.locale.upcase
+
+        %ul.dropdown-menu.dropdown-menu-end.shadow{ "aria-labelledby" => "langDropdown" }
+          %li
+            = link_to url_for(locale: :es), class: "dropdown-item d-flex align-items-center gap-2 #{'active' if I18n.locale == :es}" do
+              = image_tag "flags/es.png", alt: "ES", class: "lang-flag"
+              %span ES · Español
+          %li
+            = link_to url_for(locale: :en), class: "dropdown-item d-flex align-items-center gap-2 #{'active' if I18n.locale == :en}" do
+              = image_tag "flags/en.png", alt: "EN", class: "lang-flag"
+              %span EN · English
