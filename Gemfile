@@ -69,6 +69,6 @@ end
 
 gem "haml-rails", "~> 3.0"
 
-gem "rails-i18n", "~> 8.0"
+gem "rails-i18n", "~> 8.1"
 
 gem "html2haml", "~> 2.3"
